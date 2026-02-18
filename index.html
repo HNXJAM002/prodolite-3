@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prodolite Electrical PVT LTD - Professional Electrical Services in Cape Town</title>
+    <meta name="description" content="Professional electrical utility and contracting services in Cape Town. Automation, Instrumentation, PLC wiring, and industrial electrical solutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --electric-gold: #FFB800;
+            --electric-yellow: #FFF066;
+            --deep-black: #0D0D0D;
+            --surface-dark: #1A1A1A;
+            --surface-elevated: #242424;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8B8B8;
+            --text-tertiary: #6B6B6B;
+            --accent-blue: #00D9FF;
+            --grid-color: rgba(255, 184, 0, 0.08);
+        }
+        
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--deep-black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Grid Background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        /* Glow effect for emphasis */
+        .glow-pulse {
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 184, 0, 0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 184, 0, 0.6)); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 184, 0, 0.15);
+            padding: 1.2rem 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--electric-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--electric-gold), var(--electric-yellow));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: rotateIcon 8s linear infinite;
+        }
+        
+        @keyframes rotateIcon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--electric-gold);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu span {
+            width: 28px;
+            height: 3px;
+            background: var(--electric-gold);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 184, 0, 0.15) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 184, 0, 0.1);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--electric-gold);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFFFFF, var(--electric-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+        
+        .hero .tagline {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: var(--electric-gold);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+        
+        .hero-description {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+        
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--electric-gold), var(--electric-yellow));
+            color: var(--deep-black);
+            font-weight: 700;
+            box-shadow: 0 10px 40px rgba(255, 184, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 60px rgba(255, 184, 0, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--electric-gold);
+            box-shadow: 0 0 20px rgba(255, 184, 0, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 184, 0, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(255, 184, 0, 0.3);
+        }
+        
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+        
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--electric-gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-description {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Services Section */
+        .services {
+            background: var(--surface-dark);
+            position: relative;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: var(--surface-elevated);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 184, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--electric-gold), var(--accent-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 184, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(255, 184, 0, 0.3));
+        }
+        
+        .service-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--electric-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+        
+        .service-card li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .service-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--electric-gold);
+            font-size: 1.2rem;
+        }
+        
+        .service-card:hover li {
+            color: var(--text-primary);
+        }
+        
+        /* Why Choose Section */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .reason-card {
+            background: var(--surface-elevated);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 184, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .reason-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--electric-gold), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .reason-card:hover::after {
+            opacity: 1;
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-5px);
+            background: var(--surface-dark);
+        }
+        
+        .reason-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(255, 184, 0, 0.4));
+        }
+        
+        .reason-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--electric-gold);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .reason-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            background: var(--surface-dark);
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .review-card {
+            background: var(--surface-elevated);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 184, 0, 0.1);
+            position: relative;
+        }
+        
+        .stars {
+            color: var(--electric-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+            filter: drop-shadow(0 0 10px rgba(255, 184, 0, 0.3));
+        }
+        
+        .review-text {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        .reviewer-name {
+            color: var(--electric-gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 1.5rem;
+            background: var(--surface-elevated);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 184, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: var(--surface-dark);
+            border-color: rgba(255, 184, 0, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--electric-gold);
+            min-width: 40px;
+            filter: drop-shadow(0 0 10px rgba(255, 184, 0, 0.3));
+        }
+        
+        .contact-details h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--electric-gold);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .contact-details p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .contact-details a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-details a:hover {
+            color: var(--electric-gold);
+        }
+        
+        .contact-form {
+            background: var(--surface-elevated);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 184, 0, 0.1);
+        }
+        
+        .contact-form h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--electric-gold);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 184, 0, 0.2);
+            border-radius: 8px;
+            background: var(--surface-dark);
+            color: var(--text-primary);
+            font-family: 'Lexend', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--electric-gold);
+            box-shadow: 0 0 20px rgba(255, 184, 0, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Map Section */
+        .map-section {
+            margin-top: 4rem;
+        }
+        
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 184, 0, 0.2);
+            background: var(--surface-elevated);
+        }
+        
+        .map-placeholder {
+            padding: 4rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .map-placeholder-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px rgba(255, 184, 0, 0.4));
+        }
+        
+        .map-placeholder h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--electric-gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .map-placeholder p {
+            color: var(--text-secondary);
+            max-width: 500px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--surface-elevated);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 184, 0, 0.1);
+            position: relative;
+        }
+        
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(13, 13, 13, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid rgba(255, 184, 0, 0.2);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .hero {
+                min-height: 90vh;
+                padding-top: 6rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-background"></div>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                Prodolite
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">Cape Town's Premier Electrical Contractor</div>
+            <h1>PRODOLITE ELECTRICAL</h1>
+            <p class="tagline">Powering Cape Town with Excellence</p>
+            <p class="hero-description">Professional electrical utility and contracting services for residential, commercial, and industrial clients. Specializing in automation, instrumentation, and cutting-edge electrical solutions.</p>
+            <div class="cta-buttons">
+                <a href="tel:0787096521" class="btn btn-primary">
+                    <span>📞</span> Call: 078 709 6521
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    Request a Quote
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services reveal" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Expertise</div>
+                <h2 class="section-title">Specialized Services</h2>
+                <p class="section-description">From industrial automation to advanced PLC systems, we deliver comprehensive electrical solutions tailored to your needs.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon glow-pulse">🔧</div>
+                    <h3>Automation & Instrumentation</h3>
+                    <ul>
+                        <li>Industrial automation systems</li>
+                        <li>Process instrumentation</li>
+                        <li>Control system integration</li>
+                        <li>SCADA systems</li>
+                        <li>Sensor installation & calibration</li>
+                        <li>Automated control solutions</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon glow-pulse">⚙️</div>
+                    <h3>JB MCC & PLC Wiring</h3>
+                    <ul>
+                        <li>Junction box installations</li>
+                        <li>Motor Control Center (MCC) wiring</li>
+                        <li>PLC panel wiring & programming</li>
+                        <li>Industrial control systems</li>
+                        <li>Panel building & assembly</li>
+                        <li>System commissioning & testing</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon glow-pulse">🏭</div>
+                    <h3>Shop Electrical Installation</h3>
+                    <ul>
+                        <li>Retail store electrical systems</li>
+                        <li>Commercial lighting design</li>
+                        <li>Power distribution systems</li>
+                        <li>Emergency lighting installation</li>
+                        <li>Security system wiring</li>
+                        <li>Energy-efficient solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container reveal" id="why-us">
+        <div class="section-header">
+            <div class="section-label">Why Choose Us</div>
+            <h2 class="section-title">The Prodolite Advantage</h2>
+            <p class="section-description">Experience the difference that comes with working with Cape Town's most trusted electrical contractors.</p>
+        </div>
+        <div class="why-choose-grid">
+            <div class="reason-card">
+                <div class="reason-icon">👨‍🔧</div>
+                <h3>Expert Team</h3>
+                <p>Highly trained and certified electricians with decades of combined experience in industrial and commercial projects.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">⚡</div>
+                <h3>Rapid Response</h3>
+                <p>24/7 emergency service with fast response times. We're there when you need us most.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">💰</div>
+                <h3>Fair Pricing</h3>
+                <p>Transparent quotes with competitive rates. No hidden fees, just honest service.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">✨</div>
+                <h3>Premium Quality</h3>
+                <p>We don't cut corners. Every project receives meticulous attention to detail and quality craftsmanship.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">🤝</div>
+                <h3>Client-Focused</h3>
+                <p>Your satisfaction drives everything we do. We listen, advise, and deliver solutions that exceed expectations.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">⭐</div>
+                <h3>5-Star Rated</h3>
+                <p>Consistently excellent reviews from satisfied customers across Cape Town.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="reviews reveal" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">Client Success Stories</h2>
+                <p class="section-description">Don't just take our word for it. Here's what our clients have to say.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Exceptional service from start to finish. The Prodolite team handled our industrial automation project with incredible professionalism. Highly recommended for any serious electrical work."</p>
+                    <p class="reviewer-name">— Sarah M., Manufacturing Director</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The quality of work on our retail lighting installation was outstanding. They transformed our space and stayed within budget. Communication was excellent throughout."</p>
+                    <p class="reviewer-name">— John D., Retail Manager</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Called them for an emergency repair and they arrived within the hour. Problem solved quickly and professionally. These guys know their stuff!"</p>
+                    <p class="reviewer-name">— Michelle K., Business Owner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container reveal" id="contact">
+        <div class="section-header">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Let's Work Together</h2>
+            <p class="section-description">Ready to power your next project? Contact us today for a consultation.</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h3>Our Location</h3>
+                        <p>49 Wetton Rd, Kenilworth<br>Cape Town, 7708<br>South Africa</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Phone</h3>
+                        <p><a href="tel:0787096521">078 709 6521</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p><a href="mailto:info@prodolite.co.za">info@prodolite.co.za</a></p>
+                        <p><a href="mailto:rm@prodolite.co.za">rm@prodolite.co.za</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div class="contact-details">
+                        <h3>Business Hours</h3>
+                        <p>Monday – Friday: 8:00 AM – 6:30 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Request a Quote</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="+27 78 709 6521">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details *</label>
+                        <textarea id="message" required placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Send Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="map-section">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-placeholder-icon glow-pulse">📍</div>
+                    <h3>Visit Our Office</h3>
+                    <p>49 Wetton Rd, Kenilworth, Cape Town, 7708</p>
+                    <a href="https://www.google.com/maps/place/49+Wetton+Rd,+Kenilworth,+Cape+Town,+7708,+South+Africa/@-33.9914829,18.4687735,17z" target="_blank" class="btn btn-primary">
+                        Open in Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Prodolite Electrical PVT LTD. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">Professional Electrical Contractors | Cape Town, South Africa</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        
+        // Close mobile menu when clicking links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            const whatsappMessage = encodeURIComponent(
+                `New Quote Request\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nProject Details:\n${message}`
+            );
+            
+            window.open(`https://wa.me/27787096521?text=${whatsappMessage}`, '_blank');
+            event.target.reset();
+        }
+        
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function checkReveal() {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 100;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkReveal);
+        checkReveal(); // Check on load
+    </script>
+</body>
+</html>
